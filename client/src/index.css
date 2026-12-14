@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-editorial: "Playfair Display", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #101014;
+  --bg-secondary: #191922;
+  --bg-elevated: #21212c;
+  --bg-glass: rgba(25, 25, 34, 0.78);
+  --text-primary: #F5F1E8;
+  --text-muted: #9999A8;
+  --accent-lime: #C5FF4A;
+  --accent-lime-ink: #101014;
+  --accent-lime-text: #C5FF4A;
+  --accent-lavender: #A78BFA;
+  --accent-coral: #FF796C;
+  --border-hairline: rgba(245, 241, 232, 0.10);
+  --border-strong: rgba(245, 241, 232, 0.22);
+  --grid-line: rgba(245, 241, 232, 0.045);
+  --shadow-elevated: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="light"] {
+  --bg-primary: #F5F1E8;
+  --bg-secondary: #EBE5D8;
+  --bg-elevated: #FFFFFF;
+  --bg-glass: rgba(245, 241, 232, 0.9);
+  --text-primary: #101014;
+  --text-muted: #525264;
+  --accent-lime: #C5FF4A;
+  --accent-lime-ink: #101014;
+  --accent-lime-text: #3B6000;
+  --accent-lavender: #6D4AE8;
+  --accent-coral: #D93B2B;
+  --border-hairline: rgba(16, 16, 20, 0.14);
+  --border-strong: rgba(16, 16, 20, 0.28);
+  --grid-line: rgba(16, 16, 20, 0.065);
+  --shadow-elevated: 0 20px 50px -24px rgba(16, 16, 20, 0.22);
+}
+
+/* Automatic light-mode readability for electric lime text utility */
+[data-theme="light"] .text-\[\#C5FF4A\] {
+  color: var(--accent-lime-text) !important;
+}
+[data-theme="light"] .bg-\[\#C5FF4A\] .text-\[\#C5FF4A\],
+[data-theme="light"] .bg-\[\#101014\] .text-\[\#C5FF4A\] {
+  color: #C5FF4A !important;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Architectural hairline grid backdrop */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle slow ambient gradient drift without heavy WebGL */
+@keyframes neonOrbit {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-ambient-drift {
+  animation: neonOrbit 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ambient-drift {
+    animation: none;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

@@ -1,0 +1,15 @@
+{
+  "name": "neon-bit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neon.bit — Experimental, Intelligent Task Management Platform",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "db:start": "\".runtime\\mariadb\\bin\\mariadbd.exe\" --defaults-file=\".runtime\\data\\my.ini\" --port=3306 --console",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "seed": "npm --prefix server run seed",
+    "test:server": "npm --prefix server test",
+    "build:client": "npm --prefix client run build"
+  }
+}
